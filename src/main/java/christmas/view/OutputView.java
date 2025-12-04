@@ -75,6 +75,10 @@ public class OutputView {
 
     public static void printTotalEventPrice(int cost) {
         print(TOTAL_EVENT_HEADER);
+        if (cost == 0) {
+            print("없음");
+            return;
+        }
         print("-" + CostPrintFormat.toCostFormat(cost));
     }
 
