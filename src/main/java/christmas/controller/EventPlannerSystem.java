@@ -18,6 +18,8 @@ public class EventPlannerSystem {
         date = new Date(InputView.readDate());
         menuList = InputView.readMenu();
 
+        OutputView.printEventMessage(date.getDate());
         OutputView.printMenu(menuList.getMenuInfoToPrint());
+        OutputView.printTotalPriceBeforeEvent(menuList.calculateTotalPrice());
     }
 }

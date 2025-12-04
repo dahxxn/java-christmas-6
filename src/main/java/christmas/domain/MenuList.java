@@ -40,4 +40,12 @@ public class MenuList {
         }
         return sb.toString();
     }
+
+    public int calculateTotalPrice() {
+        int totalPrice = 0;
+        for (Menu menu : menuList) {
+            totalPrice += menu.getMenu().getPrice();
+        }
+        return totalPrice;
+    }
 }

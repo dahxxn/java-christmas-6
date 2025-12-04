@@ -1,10 +1,14 @@
 package christmas.view;
 
 
+import christmas.util.CostPrintFormat;
+
 public class OutputView {
 
     private static final String OPENING_MESSAGE = "안녕하세요! 우테코 식당 12월 이벤트 플래너입니다.";
+    private static final String EVENT_MESSAGE_FORMAT = "12월 %d일에 우테코 식당에서 받을 이벤트 혜택 미리 보기!";
     private static final String MENU_HEADER = "<주문 메뉴>";
+    private static final String TOTAL_PRICE_HEADER = "<할인 전 총주문 금액>";
 
     public static void print(String message) {
         System.out.println(message);
@@ -22,5 +26,15 @@ public class OutputView {
 
     public static void printOpeningMessage() {
         print(OPENING_MESSAGE);
+    }
+
+    public static void printEventMessage(int date) {
+        System.out.printf(EVENT_MESSAGE_FORMAT, date);
+        println();
+    }
+
+    public static void printTotalPriceBeforeEvent(int totalPrice) {
+        print(TOTAL_PRICE_HEADER);
+        print(CostPrintFormat.toCostFormat(totalPrice));
     }
 }
