@@ -10,7 +10,7 @@ import christmas.exception.ErrorCode;
 
 public enum Food {
     MUSHROOM_SOUP(APPETIZER, "양송이수프", 6000),
-    TEA_PAS(APPETIZER, "티파스", 5500),
+    TEA_PAS(APPETIZER, "타파스", 5500),
     SALAD(APPETIZER, "시저샐러드", 8000),
 
     TEA_BORN_STEAK(MAIN, "티본스테이크", 55000),

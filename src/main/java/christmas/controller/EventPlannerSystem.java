@@ -15,6 +15,7 @@ public class EventPlannerSystem {
     Date date;
     MenuList menuList;
     int totalEventCost;
+    boolean flag;
 
     public void start() {
         process();
@@ -25,6 +26,7 @@ public class EventPlannerSystem {
         date = new Date(InputView.readDate());
         menuList = InputView.readMenu();
         totalEventCost = 0;
+        flag = false;
 
         OutputView.printEventMessage(date.getDate());
         OutputView.printMenu(menuList.getMenuInfoToPrint());
@@ -40,15 +42,24 @@ public class EventPlannerSystem {
         OutputView.printEventLog(dday, normal, weekend, special, gift);
 
         OutputView.printTotalEventPrice(totalEventCost);
-        OutputView.printAfterEvent(totalPriceBeforeEvent - totalEventCost);
+        if (flag) {
+            totalEventCost += Food.CHAMPAGNE.getPrice();
+        }
+        int cost = totalPriceBeforeEvent - totalEventCost;
+        OutputView.printAfterEvent(cost);
+
+        OutputView.print("<12월 이벤트 배지>");
+        OutputView.print(checkBadge(cost));
     }
 
     private String checkGiftEvent(int totalPriceBeforeEvent) {
         String printEventMessage = "없음";
         String gift = null;
         if (GiftEvent.checkAvailable(totalPriceBeforeEvent)) {
+            totalEventCost += Food.CHAMPAGNE.getPrice();
             printEventMessage = Food.CHAMPAGNE.getName() + " 1개";
             gift = "증정 이벤트: -" + CostPrintFormat.toCostFormat(Food.CHAMPAGNE.getPrice());
+            flag = true;
         }
         OutputView.printGiftEvent(printEventMessage);
 
@@ -90,5 +101,18 @@ public class EventPlannerSystem {
             return "주말 할인: -" + CostPrintFormat.toCostFormat(weekendCost);
         }
         return null;
+    }
+
+    private String checkBadge(int price) {
+        if (price >= 20000) {
+            return "산타";
+        }
+        if (price >= 10000) {
+            return "트리";
+        }
+        if (price >= 5000) {
+            return "별";
+        }
+        return "없음";
     }
 }
