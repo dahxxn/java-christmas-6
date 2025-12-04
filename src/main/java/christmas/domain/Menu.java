@@ -1,0 +1,11 @@
+package christmas.domain;
+
+public class Menu {
+    private Food menu;
+    private int count;
+
+    public Menu(Food menu, int count) {
+        this.menu = menu;
+        this.count = count;
+    }
+}
