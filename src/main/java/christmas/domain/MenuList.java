@@ -44,7 +44,7 @@ public class MenuList {
     public int calculateTotalPrice() {
         int totalPrice = 0;
         for (Menu menu : menuList) {
-            totalPrice += menu.getMenu().getPrice();
+            totalPrice += (menu.getMenu().getPrice() * menu.getCount());
         }
         return totalPrice;
     }

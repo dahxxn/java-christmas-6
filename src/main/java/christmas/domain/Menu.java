@@ -17,4 +17,12 @@ public class Menu {
         return menu.getName() + " " + count + "개";
     }
 
+    public void updateGift() {
+        this.count++;
+    }
+
+    public int getCount() {
+        return count;
+    }
+
 }
