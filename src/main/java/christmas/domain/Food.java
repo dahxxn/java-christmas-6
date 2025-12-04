@@ -36,6 +36,7 @@ public enum Food {
     }
 
     public static Food getFoodByName(String name) {
+
         for (Food food : Food.values()) {
             if (food.name.equals(name)) {
                 return food;

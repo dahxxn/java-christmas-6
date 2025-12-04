@@ -1,7 +1,34 @@
 package christmas.domain;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class MenuList {
     private List<Menu> menuList;
+    private boolean avaliable;
+
+    public MenuList() {
+        this.menuList = new ArrayList<>();
+        this.avaliable = false;
+    }
+
+    public void addMenu(Menu menu) {
+        if (!avaliable && !menu.getMenu().getCategory().equals(FoodCategory.DRINK)) {
+            avaliable = true;
+        }
+        this.menuList.add(menu);
+    }
+
+    public boolean isExist(Food newFood) {
+        for (Menu menu : menuList) {
+            if (menu.getMenu() == newFood) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean isAvaliable() {
+        return this.avaliable;
+    }
 }

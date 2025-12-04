@@ -8,4 +8,9 @@ public class Menu {
         this.menu = menu;
         this.count = count;
     }
+
+    public Food getMenu() {
+        return menu;
+    }
+
 }
