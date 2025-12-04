@@ -48,4 +48,33 @@ public class MenuList {
         }
         return totalPrice;
     }
+
+    public boolean checkDessertContains() {
+        for (Menu menu : menuList) {
+            if (menu.getMenu().getCategory().equals(FoodCategory.DESSERT)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public int getNormalEvent() {
+        int normalPrice = 0;
+        for (Menu menu : menuList) {
+            if (menu.getMenu().getCategory().equals(FoodCategory.DESSERT)) {
+                normalPrice += (2023 * menu.getCount());
+            }
+        }
+        return normalPrice;
+    }
+
+    public int getWeekendEvent() {
+        int weekendPrice = 0;
+        for (Menu menu : menuList) {
+            if (menu.getMenu().getCategory().equals(FoodCategory.MAIN)) {
+                weekendPrice += (2023 * menu.getCount());
+            }
+        }
+        return weekendPrice;
+    }
 }

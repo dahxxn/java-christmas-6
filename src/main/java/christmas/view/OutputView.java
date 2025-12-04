@@ -10,6 +10,7 @@ public class OutputView {
     private static final String MENU_HEADER = "<주문 메뉴>";
     private static final String TOTAL_PRICE_HEADER = "<할인 전 총주문 금액>";
     private static final String GIFT_EVENT_HEADER = "<증정 메뉴>";
+    private static final String EVENT_LOG_HEADER = "<혜택 내역>";
 
     public static void print(String message) {
         System.out.println(message);
@@ -43,5 +44,31 @@ public class OutputView {
         println();
         print(GIFT_EVENT_HEADER);
         print(giftInfo);
+    }
+
+    public static void printEventLog(String dday, String normal, String weekend, String special, String gift) {
+        print(EVENT_LOG_HEADER);
+        if (gift == null && dday == null && normal == null && weekend == null && special == null) {
+            print("없음");
+            return;
+        }
+
+        if (dday != null) {
+            print(dday);
+        }
+        if (normal != null) {
+            print(normal);
+        }
+
+        if (weekend != null) {
+            print(weekend);
+        }
+        if (special != null) {
+            print(special);
+        }
+
+        if (gift != null) {
+            print(gift);
+        }
     }
 }
