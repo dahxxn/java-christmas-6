@@ -11,6 +11,7 @@ public class OutputView {
     private static final String TOTAL_PRICE_HEADER = "<할인 전 총주문 금액>";
     private static final String GIFT_EVENT_HEADER = "<증정 메뉴>";
     private static final String EVENT_LOG_HEADER = "<혜택 내역>";
+    private static final String TOTAL_EVENT_HEADER = "<총혜택 금액>";
 
     public static void print(String message) {
         System.out.println(message);
@@ -71,4 +72,16 @@ public class OutputView {
             print(gift);
         }
     }
+
+    public static void printTotalEventPrice(int cost) {
+        print(TOTAL_EVENT_HEADER);
+        print("-" + CostPrintFormat.toCostFormat(cost));
+    }
+
+    public static void printAfterEvent(int cost) {
+        print("<할인 후 예상 결제 금액>");
+        print(CostPrintFormat.toCostFormat(cost));
+    }
+
+
 }
