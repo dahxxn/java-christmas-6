@@ -18,5 +18,6 @@ public class EventPlannerSystem {
         date = new Date(InputView.readDate());
         menuList = InputView.readMenu();
 
+        OutputView.printMenu(menuList.getMenuInfoToPrint());
     }
 }

@@ -31,4 +31,13 @@ public class MenuList {
     public boolean isAvaliable() {
         return this.avaliable;
     }
+
+    public String getMenuInfoToPrint() {
+        StringBuilder sb = new StringBuilder();
+        for (Menu menu : menuList) {
+            sb.append(menu.getMenuInfoToPrint());
+            sb.append("\n");
+        }
+        return sb.toString();
+    }
 }

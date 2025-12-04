@@ -13,4 +13,8 @@ public class Menu {
         return menu;
     }
 
+    public String getMenuInfoToPrint() {
+        return menu.getName() + " " + count + "개";
+    }
+
 }
