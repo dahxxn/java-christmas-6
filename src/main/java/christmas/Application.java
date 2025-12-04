@@ -1,7 +1,10 @@
 package christmas;
 
+import christmas.controller.EventPlannerSystem;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        EventPlannerSystem eventPlannerSystem = new EventPlannerSystem();
+        eventPlannerSystem.start();
     }
 }
