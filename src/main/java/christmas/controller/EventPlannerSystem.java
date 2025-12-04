@@ -43,7 +43,7 @@ public class EventPlannerSystem {
 
         OutputView.printTotalEventPrice(totalEventCost);
         if (flag) {
-            totalEventCost += Food.CHAMPAGNE.getPrice();
+            totalEventCost -= Food.CHAMPAGNE.getPrice();
         }
         int cost = totalPriceBeforeEvent - totalEventCost;
         OutputView.printAfterEvent(cost);
