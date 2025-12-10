@@ -21,6 +21,7 @@ public class InputView {
     private static final String INPUT_DATE_MESSAGE = "12월 중 식당 예상 방문 날짜는 언제인가요? (숫자만 입력해 주세요!)";
     private static final String INPUT_MENU_MESSAGE = "주문하실 메뉴를 메뉴와 개수를 알려 주세요. (e.g. 해산물파스타-2,레드와인-1,초코케이크-1)";
     private static final String MENU_FORMAT_REGEX = "^(.+)-(\\d+)$";
+    private static final Pattern MENU_PATTERN = Pattern.compile(MENU_FORMAT_REGEX);
 
     public static String readLine() {
         return Console.readLine().trim();
@@ -66,10 +67,9 @@ public class InputView {
         MenuList menuList = new MenuList();
 
         for (String menuInfo : rawMenus) {
-            menuInfo.trim();
+            String trimmedMenuInfo = menuInfo.trim();
 
-            Pattern pattern = Pattern.compile(MENU_FORMAT_REGEX);
-            Matcher matcher = pattern.matcher(menuInfo);
+            Matcher matcher = MENU_PATTERN.matcher(trimmedMenuInfo);
 
             if (!matcher.matches()) {
                 throw new BusinessException(ErrorCode.INVALID_MENU_INPUT);

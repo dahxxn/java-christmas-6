@@ -9,9 +9,6 @@ public class NormalEvent {
     private static final int EVENT_COST = 2023;
 
     public static boolean checkAvailable(int date) {
-        if (Validator.range(date, START_DATE, END_DATE) && !new Constant().WEEKEND.contains(date)) {
-            return true;
-        }
-        return false;
+        return Validator.range(date, START_DATE, END_DATE) && !Constant.isWeekend(date);
     }
 }

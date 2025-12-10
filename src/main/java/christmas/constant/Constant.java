@@ -1,5 +1,6 @@
 package christmas.constant;
 
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -8,24 +9,33 @@ public class Constant {
     public static final int END_OF_DATE = 31;
     public static final int MAX_FOOD_COUNT = 20;
 
-    public static Set<Integer> WEEKEND;
-    public static Set<Integer> SPECIAL;
+    private static final Set<Integer> WEEKEND;
+    private static final Set<Integer> SPECIAL;
 
-    public Constant() {
-        WEEKEND = new HashSet<>();
-        SPECIAL = new HashSet<>();
+    static {
+        Set<Integer> weekend = new HashSet<>();
+        Set<Integer> special = new HashSet<>();
 
         for (int i = 1; i <= END_OF_DATE; i += 7) {
-            WEEKEND.add(i);
+            weekend.add(i);
         }
         for (int i = 2; i <= END_OF_DATE; i += 7) {
-            WEEKEND.add(i);
+            weekend.add(i);
         }
         for (int i = 3; i <= END_OF_DATE; i += 7) {
-            SPECIAL.add(i);
+            special.add(i);
         }
-        SPECIAL.add(25);
+        special.add(25);
+
+        WEEKEND = Collections.unmodifiableSet(weekend);
+        SPECIAL = Collections.unmodifiableSet(special);
     }
 
+    public static boolean isWeekend(int date) {
+        return WEEKEND.contains(date);
+    }
 
+    public static boolean isSpecialDay(int date) {
+        return SPECIAL.contains(date);
+    }
 }
