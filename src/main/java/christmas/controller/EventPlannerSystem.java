@@ -1,6 +1,6 @@
 package christmas.controller;
 
-import christmas.constant.Constant;
+import christmas.constant.DecemberCalendar;
 import christmas.domain.Date;
 import christmas.domain.Food;
 import christmas.domain.MenuList;
@@ -95,7 +95,7 @@ public class EventPlannerSystem {
     }
 
     private String checkWeekendEvent(int date) {
-        if (new Constant().WEEKEND.contains(date)) {
+        if (DecemberCalendar.isWeekend(date)) {
             int weekendCost = menuList.getWeekendEvent();
             totalEventCost += weekendCost;
             return "주말 할인: -" + CostPrintFormat.toCostFormat(weekendCost);

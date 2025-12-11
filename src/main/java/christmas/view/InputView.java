@@ -1,11 +1,10 @@
 package christmas.view;
 
 
-import static christmas.constant.Constant.END_OF_DATE;
 import static christmas.constant.Constant.MAX_FOOD_COUNT;
-import static christmas.constant.Constant.START_OF_DATE;
 
 import camp.nextstep.edu.missionutils.Console;
+import christmas.constant.DecemberCalendar;
 import christmas.domain.Food;
 import christmas.domain.Menu;
 import christmas.domain.MenuList;
@@ -39,7 +38,7 @@ public class InputView {
             }
 
             int date = getDate(rawDate);
-            if (!Validator.range(date, START_OF_DATE, END_OF_DATE)) {
+            if (!Validator.range(date, DecemberCalendar.START_DATE, DecemberCalendar.END_DATE)) {
                 throw new BusinessException(ErrorCode.INVALID_DATE_INPUT);
             }
             return date;
